@@ -37,6 +37,9 @@ vim.keymap.set("n", "<Esc>", function()
   vim.g.diagnostic_float_win = nil
 end)
 
+vim.keymap.set({ "n", "v" }, "H", "^")
+vim.keymap.set({ "n", "v" }, "L", "$")
+
 -- Move selected lines up/down
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
