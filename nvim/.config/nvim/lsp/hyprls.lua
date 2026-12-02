@@ -1,5 +1,7 @@
 return {
-  cmd = { "hyprls" },
+  cmd = { "hyprls", "--stdio" },
+  filetypes = { "hyprlang" },
+  root_markers = { ".git" },
   settings = {
     hyprls = {
       preferIgnoreFile = false,

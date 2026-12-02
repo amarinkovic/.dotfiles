@@ -10,15 +10,11 @@
 --- in node_modules. Note that editor diagnostics therefore come from the TS 7 checker
 --- while a TS 6 project's `tsc` build uses its own -- they can diverge in edge cases.
 ---
---- Deliberately NOT named `tsc` or `tsgo`. nvim-lspconfig ships `lsp/tsc.lua` (plus a
---- deprecated `lsp/tsgo.lua` alias), and configs from `lsp/*.lua` are merged in
---- runtimepath order with `tbl_deep_extend('force', ...)` -- nvim-lspconfig is a
---- :packadd-ed plugin and so comes AFTER this config dir, meaning its keys win. Its `cmd` is a
---- resolver that prefers a project-local `node_modules/.bin/tsc`, which only speaks
---- LSP from TypeScript 7 on; against a TS 6 install it exits 1 immediately with
+--- `cmd` deliberately does not prefer a project-local `node_modules/.bin/tsc` (as
+--- nvim-lspconfig's `lsp/tsc.lua` does): that binary only speaks LSP from TypeScript 7
+--- on; against a TS 6 install it exits 1 immediately with
 ---   error TS5023: Unknown compiler option '--lsp'
---- and no server attaches at all. Under a name lspconfig does not ship, this file is
---- authoritative for every key -- same as the other servers in this directory.
+--- and no server attaches at all.
 
 ---@type vim.lsp.Config
 return {
