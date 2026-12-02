@@ -2,8 +2,6 @@
 
 vim.g.mapleader = " "
 
-vim.g.have_nerd_font = true
-
 --  Sync clipboard between OS and Neovim.
 --  Schedule the setting after `UiEnter` because it can increase startup-time.
 vim.schedule(function()
@@ -20,16 +18,12 @@ vim.opt.timeoutlen = 300 -- Decrease mapped sequence wait time
 vim.opt.inccommand = "split" -- Preview substitutions live, as you type!
 vim.opt.scrolloff = 10 -- Minimal number of screen lines to keep above and below the cursor.
 vim.opt.updatetime = 300
-vim.opt.termguicolors = true
-vim.opt.autoread = true -- automatically reload files changed outside of nvim
 
 -- Fallback indent defaults — vim-sleuth will override these per-file based on detected style
 vim.opt.expandtab = true -- convert tabs to spaces
 vim.opt.shiftwidth = 2 -- amount to indent with << and >>
 vim.opt.tabstop = 2 -- spaces shown per tab
-vim.opt.smarttab = true -- delete tab amount of whitespace at once
 vim.opt.smartindent = true -- when going to a new line
-vim.opt.autoindent = true -- keep indent from previous line
 vim.opt.cursorline = true -- show line under cursor
 vim.opt.undofile = true -- persist undos between sessions
 vim.opt.undodir = vim.fn.stdpath("data") .. "/undo" -- store undo files in a central location

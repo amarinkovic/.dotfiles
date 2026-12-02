@@ -10,10 +10,8 @@
 --- from `lsp/*.lua` are merged in runtimepath order with `tbl_deep_extend('force', ...)`
 --- -- nvim-lspconfig is a :packadd-ed plugin and so comes AFTER this config dir, meaning its
 --- keys win. Its `filetypes` lists "xsl", which is a filename extension, not a filetype
---- (`.xsl` files get filetype "xslt"), and ":checkhealth vim.lsp" warns about it. Because
---- tbl_deep_extend merges lists index-wise, dropping the entry here was not enough: the
---- upstream list overwrote ours element by element and put "xsl" back. Under a name
---- lspconfig does not ship, this file is authoritative -- same as the other servers here.
+--- (`.xsl` files get filetype "xslt"), and ":checkhealth vim.lsp" warns about it. Under a
+--- name lspconfig does not ship, this file is authoritative -- same as the other servers here.
 
 ---@type vim.lsp.Config
 return {

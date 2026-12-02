@@ -202,16 +202,18 @@ vim.api.nvim_create_autocmd("LspAttach", {
     if client and client.name == "jdtls" then
       jdtls.setup_dap({ config_overrides = {} })
 
-      local opts = { buffer = args.buf, silent = true }
-      vim.keymap.set("n", "<leader>jo", jdtls.organize_imports, vim.tbl_extend("force", opts, { desc = "Organize imports" }))
-      vim.keymap.set("n", "<leader>jv", jdtls.extract_variable, vim.tbl_extend("force", opts, { desc = "Extract variable" }))
-      vim.keymap.set("v", "<leader>jv", [[<ESC><CMD>lua require('jdtls').extract_variable(true)<CR>]], vim.tbl_extend("force", opts, { desc = "Extract variable" }))
-      vim.keymap.set("n", "<leader>jc", jdtls.extract_constant, vim.tbl_extend("force", opts, { desc = "Extract constant" }))
-      vim.keymap.set("v", "<leader>jc", [[<ESC><CMD>lua require('jdtls').extract_constant(true)<CR>]], vim.tbl_extend("force", opts, { desc = "Extract constant" }))
-      vim.keymap.set("v", "<leader>jm", [[<ESC><CMD>lua require('jdtls').extract_method(true)<CR>]], vim.tbl_extend("force", opts, { desc = "Extract method" }))
-      vim.keymap.set("n", "<leader>ju", jdtls.update_project_config, vim.tbl_extend("force", opts, { desc = "Update project config" }))
-      vim.keymap.set("n", "<leader>jt", jdtls.test_class, vim.tbl_extend("force", opts, { desc = "Test class" }))
-      vim.keymap.set("n", "<leader>jn", jdtls.test_nearest_method, vim.tbl_extend("force", opts, { desc = "Test nearest method" }))
+      local function map(mode, lhs, rhs, desc)
+        vim.keymap.set(mode, lhs, rhs, { buffer = args.buf, silent = true, desc = desc })
+      end
+      map("n", "<leader>jo", jdtls.organize_imports, "Organize imports")
+      map("n", "<leader>jv", jdtls.extract_variable, "Extract variable")
+      map("v", "<leader>jv", [[<ESC><CMD>lua require('jdtls').extract_variable(true)<CR>]], "Extract variable")
+      map("n", "<leader>jc", jdtls.extract_constant, "Extract constant")
+      map("v", "<leader>jc", [[<ESC><CMD>lua require('jdtls').extract_constant(true)<CR>]], "Extract constant")
+      map("v", "<leader>jm", [[<ESC><CMD>lua require('jdtls').extract_method(true)<CR>]], "Extract method")
+      map("n", "<leader>ju", jdtls.update_project_config, "Update project config")
+      map("n", "<leader>jt", jdtls.test_class, "Test class")
+      map("n", "<leader>jn", jdtls.test_nearest_method, "Test nearest method")
     end
   end,
 })

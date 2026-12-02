@@ -1,9 +1,6 @@
 vim.pack.add({ "https://github.com/romus204/tree-sitter-manager.nvim" })
 
 vim.filetype.add({
-  pattern = { [".*/hypr/.*%.conf"] = "hyprlang" },
-})
-vim.filetype.add({
   extension = { mdx = "mdx" },
 })
 vim.treesitter.language.register("markdown", "mdx")

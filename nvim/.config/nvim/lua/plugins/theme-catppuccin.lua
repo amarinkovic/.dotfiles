@@ -15,16 +15,9 @@ require("catppuccin").setup({
     notify = true,
     render_markdown = true,
     treesitter = true,
-    lsp_trouble = true,
-    cmp = true,
     gitsigns = true,
     telescope = true,
-    nvimtree = true,
     which_key = true,
-    indent_blankline = {
-      enabled = true,
-      colored_indent_levels = false,
-    },
   },
   custom_highlights = function(colors)
     return {
