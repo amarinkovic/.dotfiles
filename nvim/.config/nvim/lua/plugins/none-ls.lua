@@ -30,6 +30,28 @@ local function solhint_ignores(root, bufname)
   return false
 end
 
+-- A vendored dependency (lib/chainlink-evm/contracts) can ship its own
+-- .solhint.json needing plugins that aren't installed. The nearest root alone
+-- wouldn't know it's ignored, so check every enclosing project's .solhintignore.
+local function solhint_ignored_by_any_root(bufname)
+  local dir = vim.fs.dirname(bufname)
+  while dir do
+    local root = vim.fs.root(dir, ".solhint.json")
+    if not root then
+      return false
+    end
+    if solhint_ignores(root, bufname) then
+      return true
+    end
+    local parent = vim.fs.dirname(root)
+    if parent == root then
+      return false
+    end
+    dir = parent
+  end
+  return false
+end
+
 null_ls.setup({
   sources = {
     -- null_ls.builtins.diagnostics.checkstyle.with({
@@ -50,7 +72,7 @@ null_ls.setup({
       end,
       runtime_condition = function(params)
         local root = vim.fs.root(params.bufname, ".solhint.json")
-        return root ~= nil and not solhint_ignores(root, params.bufname)
+        return root ~= nil and not solhint_ignored_by_any_root(params.bufname)
       end,
       -- solhint exits 1 whenever it reports a problem; without this null-ls
       -- treats its normal output as a crash.
