@@ -5,6 +5,7 @@ vim.g.start_time = vim.uv.hrtime()
 require("options")
 require("keymaps")
 require("autocmds")
+require("mouse-hover")
 
 ----------------=[ Plugins ]=--------------------------------
 
