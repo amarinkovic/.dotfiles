@@ -45,7 +45,13 @@ vim.api.nvim_create_autocmd("CursorHold", {
     -- Only open the float when there's actually a diagnostic on this line,
     -- otherwise CursorHold would spam an (empty) floating window every time
     -- the cursor idles anywhere in the buffer.
-    if not vim.b.diagnostic_float_off and #vim.diagnostic.get(0, { lnum = vim.fn.line(".") - 1 }) > 0 then
+    -- Mouse movement also re-arms CursorHold; don't let the diagnostic float
+    -- replace hover docs the pointer is currently showing (lua/mouse-hover.lua).
+    if
+      not vim.b.diagnostic_float_off
+      and not require("mouse-hover").is_open()
+      and #vim.diagnostic.get(0, { lnum = vim.fn.line(".") - 1 }) > 0
+    then
       -- Remember the window so <Esc> can close it, see lua/keymaps.lua
       local _, win = vim.diagnostic.open_float(nil, { scope = "cursor", focus = false })
       vim.g.diagnostic_float_win = win
