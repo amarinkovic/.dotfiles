@@ -11,6 +11,7 @@ Everything else in this repo is laid out to be used with [GNU Stow](https://www.
 - Ghostty: `stow ghostty`
 - Git: `stow git`
 - Neovim: `stow nvim`
+- Rex: `stow rex`
 - Tmux: `stow tmux`
 - WirePlumber: `stow wireplumber`
 
