@@ -91,6 +91,7 @@ source tmux config:         <prefix> + R
 Some common _rex_ shortcuts, so that I don't forget them. Prefix is ` (backtick), same as tmux
 
 ```zsh
+focus neighboring pane:     ` + arrow
 enter copy mode:            <S-cmd> + c
   move:                     h j k l, w b e, <C-u>/<C-d>, g/G
   search:                   / or ?, then n/N

@@ -53,6 +53,12 @@ rex.bind("ctrl+l", "navigate", { direction = "right", key = "ctrl+l" })
 -- ctrl+l is taken by focus, so ctrl+shift+l sends the shell's clear-screen key.
 rex.bind("ctrl+shift+l", "pane.send_key", { key = "ctrl+l" })
 
+-- tmux's default prefix+arrow: always moves Rex focus, even out of vim.
+rex.bind("`>left",  "pane.focus", { direction = "left" })
+rex.bind("`>down",  "pane.focus", { direction = "down" })
+rex.bind("`>up",    "pane.focus", { direction = "up" })
+rex.bind("`>right", "pane.focus", { direction = "right" })
+
 -- Tabs
 rex.bind("shift+left", "client.tab.previous")
 rex.bind("shift+right", "client.tab.next")
