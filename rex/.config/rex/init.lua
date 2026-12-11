@@ -28,3 +28,4 @@ rex.bind("ctrl+shift+l", "pane.send_key", { key = "ctrl+l" })
 -- Tabs
 rex.bind("shift+left", "client.tab.previous")
 rex.bind("shift+right", "client.tab.next")
+rex.bind("`>,", "client.tab.rename") -- tmux's default prefix+,
