@@ -8,6 +8,8 @@
 	defaultBranch = master
 [branch]
 	autosetuprebase = always
+[push]
+	autoSetupRemote = true
 [core]
 	excludesFile = ~/.gitignore.global
 	editor = nvim
