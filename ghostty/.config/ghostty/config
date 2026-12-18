@@ -1,6 +1,7 @@
 # ghostty +list-themes
 # theme = Catppuccin Mocha
 theme = Rose Pine
+# theme = blade-runner
 
 macos-option-as-alt = true
 
@@ -40,3 +41,10 @@ clipboard-trim-trailing-spaces = true
 # custom-shader = "shaders/cursor_blaze_tapered.glsl"
 # custom-shader = "shaders/blaze_sparks.glsl"
 
+custom-shader = shaders/blade-runner-bloom-h.glsl
+custom-shader = shaders/blade-runner-bloom-v.glsl
+custom-shader-animation = false
+
+# macOS only (window-colorspace = display-p3 is required for bloom activation):
+font-thicken = true
+window-colorspace = display-p3
