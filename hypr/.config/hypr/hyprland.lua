@@ -137,6 +137,19 @@ hl.animation({ leaf = "borderangle", enabled = true, speed = 8,  bezier = "defau
 hl.animation({ leaf = "fade",        enabled = true, speed = 7,  bezier = "default" })
 hl.animation({ leaf = "workspaces",  enabled = true, speed = 6,  bezier = "default" })
 
+-----------------
+---- PLUGINS ----
+-----------------
+
+-- hyprtail (hyprpm): cursor trail
+hl.config({
+    plugin = {
+        hyprtail = {
+            trail = "builtin:helix",
+        },
+    },
+})
+
 -- Per-device config
 hl.device({
     name        = "epic-mouse-v1",
