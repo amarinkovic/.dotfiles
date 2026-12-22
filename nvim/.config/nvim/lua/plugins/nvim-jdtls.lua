@@ -207,10 +207,10 @@ vim.api.nvim_create_autocmd("LspAttach", {
       end
       map("n", "<leader>jo", jdtls.organize_imports, "Organize imports")
       map("n", "<leader>jv", jdtls.extract_variable, "Extract variable")
-      map("v", "<leader>jv", [[<ESC><CMD>lua require('jdtls').extract_variable(true)<CR>]], "Extract variable")
+      map("x", "<leader>jv", [[<ESC><CMD>lua require('jdtls').extract_variable(true)<CR>]], "Extract variable")
       map("n", "<leader>jc", jdtls.extract_constant, "Extract constant")
-      map("v", "<leader>jc", [[<ESC><CMD>lua require('jdtls').extract_constant(true)<CR>]], "Extract constant")
-      map("v", "<leader>jm", [[<ESC><CMD>lua require('jdtls').extract_method(true)<CR>]], "Extract method")
+      map("x", "<leader>jc", [[<ESC><CMD>lua require('jdtls').extract_constant(true)<CR>]], "Extract constant")
+      map("x", "<leader>jm", [[<ESC><CMD>lua require('jdtls').extract_method(true)<CR>]], "Extract method")
       map("n", "<leader>ju", jdtls.update_project_config, "Update project config")
       map("n", "<leader>jt", jdtls.test_class, "Test class")
       map("n", "<leader>jn", jdtls.test_nearest_method, "Test nearest method")

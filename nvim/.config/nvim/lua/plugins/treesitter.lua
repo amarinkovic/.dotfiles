@@ -47,6 +47,7 @@ require("tree-sitter-manager").setup({
 })
 
 vim.api.nvim_create_autocmd("FileType", {
+  group = vim.api.nvim_create_augroup("treesitter-folds", { clear = true }),
   callback = function(args)
     local lang = vim.treesitter.language.get_lang(args.match) or args.match
     if pcall(vim.treesitter.language.inspect, lang) then

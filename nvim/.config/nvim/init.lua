@@ -12,6 +12,7 @@ require("mouse-hover")
 -- Build steps for plugins that need one. Registered before any vim.pack.add()
 -- so it also fires on first install (including installs from the lockfile).
 vim.api.nvim_create_autocmd("PackChanged", {
+  group = vim.api.nvim_create_augroup("pack-build", { clear = true }),
   callback = function(ev)
     local name, kind = ev.data.spec.name, ev.data.kind
     if kind ~= "install" and kind ~= "update" then
@@ -32,34 +33,27 @@ vim.api.nvim_create_autocmd("PackChanged", {
   end,
 })
 
--- Colorscheme first so plugins that read highlights at setup see it
-require("plugins.theme-catppuccin")
-
-for _, path in ipairs(vim.fn.glob(vim.fn.stdpath("config") .. "/lua/plugins/*.lua", false, true)) do
-  require("plugins." .. vim.fn.fnamemodify(path, ":t:r"))
+-- Load one plugin file; an error in it is reported without stopping the rest of
+-- the config (remaining plugins, LSP setup) from loading.
+local function load_plugin(name)
+  local ok, err = xpcall(require, debug.traceback, "plugins." .. name)
+  if not ok then
+    vim.schedule(function()
+      vim.notify("plugins." .. name .. " failed to load\n" .. err, vim.log.levels.ERROR)
+    end)
+  end
 end
 
-vim.api.nvim_create_user_command("PackUpdate", function(opts)
-  vim.pack.update(#opts.fargs > 0 and opts.fargs or nil)
-end, { nargs = "*", desc = "Update plugins (vim.pack)" })
+-- Colorscheme first so plugins that read highlights at setup see it
+local colorscheme = "theme-catppuccin"
+load_plugin(colorscheme)
 
-vim.api.nvim_create_user_command("PackClean", function()
-  local inactive = vim
-    .iter(vim.pack.get())
-    :filter(function(p)
-      return not p.active
-    end)
-    :map(function(p)
-      return p.spec.name
-    end)
-    :totable()
-  if #inactive == 0 then
-    vim.notify("No unused plugins")
-    return
+for _, path in ipairs(vim.fn.glob(vim.fn.stdpath("config") .. "/lua/plugins/*.lua", false, true)) do
+  local name = vim.fn.fnamemodify(path, ":t:r")
+  if name ~= colorscheme then
+    load_plugin(name)
   end
-  vim.pack.del(inactive)
-  vim.notify("Removed: " .. table.concat(inactive, ", "))
-end, { desc = "Delete plugins no longer added (vim.pack)" })
+end
 
 ----------------=[ LSP ]=------------------------------------
 

@@ -41,12 +41,12 @@ vim.keymap.set("n", "<Esc>", function()
   vim.g.diagnostic_float_win = nil
 end)
 
-vim.keymap.set({ "n", "v" }, "H", "^")
-vim.keymap.set({ "n", "v" }, "L", "$")
+vim.keymap.set({ "n", "x" }, "H", "^")
+vim.keymap.set({ "n", "x" }, "L", "$")
 
 -- Move selected lines up/down
-vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
-vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
+vim.keymap.set("x", "J", ":m '>+1<CR>gv=gv")
+vim.keymap.set("x", "K", ":m '<-2<CR>gv=gv")
 
 -- stylua: ignore start
 vim.keymap.set("x", "<leader>p", [["_dP]], { desc = "Paste over selection" })
@@ -55,7 +55,7 @@ vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><
 
 -- Comment lines out
 vim.keymap.set("n", "<leader>/", "gcc", { desc = "toggle comment", remap = true })
-vim.keymap.set("v", "<leader>/", "gc", { desc = "toggle comment", remap = true })
+vim.keymap.set("x", "<leader>/", "gc", { desc = "toggle comment", remap = true })
 
 -- Redo
 vim.keymap.set("n", "U", "<c-r>")
@@ -118,7 +118,7 @@ end
 vim.keymap.set("n", "Y", function() copy_ref({}) end, { desc = "Copy file path" })
 
 -- visual mode: copy the file path plus the selected line range
-vim.keymap.set("v", "Y", function() copy_ref({ visual = true }) end, { desc = "Copy file path with line range" })
+vim.keymap.set("x", "Y", function() copy_ref({ visual = true }) end, { desc = "Copy file path with line range" })
 
 -----------------------------------------------------------------------------------------------
 

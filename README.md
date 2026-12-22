@@ -102,7 +102,7 @@ enter copy mode:            <S-cmd> + c
 
 ## `nvim` shortcuts
 
-Some common _nvim_ shortcuts, so that I don't forget them
+Some common _nvim_ shortcuts, so that I don't forget them. Sections marked with (visual) or (insert) only apply in that mode
 
 ```zsh
 <leader> key:   SPACE
@@ -110,60 +110,137 @@ Some common _nvim_ shortcuts, so that I don't forget them
 <M> key:        Option/Alt
 <S> key:        Shift
 
-show treeview:          <C-n>
-show hidden:            <S-h>
-find file by name:      <C-p>
+# files & search
+show treeview:              <C-n>
+  toggle hidden files:      H (inside treeview)
+find file by name:          <C-p>
+grep files:                 <leader> fg
+  quote the prompt:         <C-k>
+  quote and add --iglob:    <C-i>
+find open buffers:          <leader> fb
+find references:            <leader> fr
+find keymaps:               <leader> fk
+find help:                  <leader> fh
+find TODOs:                 <leader> ft
+feed results to quickfix:   <C-q> (inside telescope)
+keymaps of current buffer:  <leader> ?
 
-lazygit:                <leader> lg
-grep files:             <leader> fg
+# quickfix
+show quickfix list:         <leader> qf
+close quickfix list:        <leader> qq
+diagnostics to quickfix:    <leader> qd
+errors to quickfix:         <leader> qe
+TODOs to quickfix:          <leader> qt
+next quickfix item:         ]q
+prev quickfix item:         [q
 
-run terminal command:   :term <command>
+# code
+go to definition:           gd
+go to implementation:       <leader> gI
+go to references:           <leader> gr
+code action:                <leader> ca (also visual)
+rename symbol:              <leader> rn
+toggle inlay hints:         <leader> th
+show docs:                  <S> + k, or rest the mouse on a symbol
+  pin docs popup:           click inside it, q or Esc closes it
+next diagnostic:            ]d
+previous diagnostic:        [d
+buffer format:              <leader> bf (visual: format selection)
 
-feed to quickfix:       <C-q>
+# completion (insert)
+open menu / toggle docs:    <C-space>
+next / prev item:           <Tab> / <S-Tab>
+accept:                     <CR>
+accept ghost text:          <Tab>
+cancel:                     Esc
+scroll docs:                <PageUp> / <PageDown>
 
-show  quickfix list:    <leader>qf
-close quickfix list:    <leader>qq
+# editing
+redo:                       U
+start / end of line:        H / L (also visual)
+substitute word:            <leader> s
+comment out:                <leader> / (also visual)
+group number digits:        <leader> , (1234567 -> 1_234_567)
+copy file path:             Y
+copy path + line range:     Y (visual)
+move selection down / up:   J / K (visual)
+paste without yanking:      <leader> p (visual)
+clear search highlights, diagnostic popup and extra cursors: Esc
 
-next quickfix item:     ]q
-prev quickfix item:     [q
+# multiple cursors
+add cursor, go to next match of word:       s
+add cursor, go to next match of selection:  s (visual)
+add cursor at every match of selection:     S (visual)
+skip a match:                               q=n
 
-buffer format:          <leader> bf
+# git
+lazygit:                    <leader> lg
+blame file:                 <leader> gb
+blame line:                 <leader> gl
+diff file:                  <leader> gd
 
-go to definition:       gd
-go to implementation:   gI
-show docs:              <S> k
+# windows
+move between windows/panes: <C-h> <C-j> <C-k> <C-l>
+previous window:            <C-\>
+decrease pane width:        -
+increase pane width:        =
+decrease pane height:       _
+increase pane height:       +
 
-next diagnostic         ]d
-previous diagostic      [d
+# debugging
+continue / start:           <leader> DC
+disconnect:                 <leader> DD
+toggle breakpoint:          <leader> DB
+toggle debug view:          <leader> DT
+step over / into / out:     <F10> / <F11> / <F12>
 
-go back:                <C-o>
-go forward:             <C-i>
+# java
+organize imports:           <leader> jo
+extract variable:           <leader> jv (also visual)
+extract constant:           <leader> jc (also visual)
+extract method:             <leader> jm (visual)
+update project config:      <leader> ju
+test class:                 <leader> jt
+test nearest method:        <leader> jn
 
-decrease pane width     -
-increase pane width     =
-decrease pane height    _
-increase pane height    +
+# misc
+toggle line wrap:           <M-z>
+toggle markdown rendering:  <leader> md
+dismiss notifications:      <leader> nn
+metals commands (scala):    <leader> mc
+make it rain:               <leader> mr
+diff buffer with clipboard: :DiffClipboard
+clean jdtls workspaces:     :JdtlsCleanWorkspaces
+run terminal command:       :term <command>
 
-next word:              w
-previous word:          b
-end of word:            e
+# built-in motions
+go back:                    <C-o>
+go forward:                 <C-i>
+next word:                  w
+previous word:              b
+end of word:                e
+find char:                  f
+till char:                  t
+first line of file:         gg
+last line of file:          G
+go to line X:               X + G
+next current word:          *
+prev current word:          #
+increment number:           <C> + a
+decrement number:           <C> + x
+join lines:                 <S> + j
+repeat last action:         .
+```
 
-find char:              f
-till char:              t
+## `nvim` plugins
 
-substitute word:        <leader> s
-comment out:            <leader> /
+Plugins are managed by the built-in `vim.pack`, see `:h vim.pack`
 
-first line of file:     gg
-last line of file:      G
-go to line X            X + G
-
-next current word:      *
-prev current word:      #
-
-increment number:       <C> + a
-decrement number:       <C> + x
-
-join lines:             <S> + j
-repeat last action:     .
+```zsh
+update all plugins:         :packupdate (then :write to apply, :quit to discard)
+update one plugin:          :packupdate <name>
+review without downloading: :packupdate ++offline
+remove a plugin:            :packdel <name>
+remove all unused plugins:  :packdel ++all
+update metals (scala):      :MetalsUpdate
 ```

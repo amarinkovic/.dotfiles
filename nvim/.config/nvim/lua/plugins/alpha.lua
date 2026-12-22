@@ -42,6 +42,7 @@ theme.section.footer.val = {
 
 -- show startup time in footer after VimEnter
 vim.api.nvim_create_autocmd("VimEnter", {
+  group = vim.api.nvim_create_augroup("alpha-startup-time", { clear = true }),
   callback = function()
     local elapsed = (vim.uv.hrtime() - vim.g.start_time) / 1e6
     local startup_text = {

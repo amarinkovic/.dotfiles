@@ -25,4 +25,4 @@ require("conform").setup({
 })
 
 -- stylua: ignore
-vim.keymap.set({ "n", "v" }, "<leader>bf", function() require("conform").format() end, { desc = "Buffer format" })
+vim.keymap.set({ "n", "x" }, "<leader>bf", function() require("conform").format() end, { desc = "Buffer format" })

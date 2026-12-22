@@ -17,7 +17,7 @@ metals_config.settings = {
     inferredTypes = { enable = true },
     typeParameters = { enable = true },
   },
-  serverVersion = "latest.snapshot",
+  serverVersion = "latest.stable",
   excludedPackages = { "akka.actor.typed.javadsl", "com.github.swagger.akka.javadsl" },
 }
 
