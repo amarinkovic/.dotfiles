@@ -31,7 +31,7 @@ end
 
 return {
   cmd = { "gopls" },
-  filetypes = { "go", "gomod", "gowork", "gotmpl" },
+  filetypes = { "go", "gomod", "gowork" },
   root_dir = function(bufnr, on_dir)
     resolve("mod_cache", "GOMODCACHE")
     resolve("std_lib", "GOROOT", "/src")
